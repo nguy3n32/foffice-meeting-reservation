@@ -3,6 +3,7 @@ package vn.foffice.backend.users.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
 import vn.foffice.backend.abstraction.BaseEntity;
 
 import java.util.List;

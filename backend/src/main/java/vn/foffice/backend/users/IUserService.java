@@ -5,5 +5,5 @@ import vn.foffice.backend.users.dto.UserResDto;
 
 public interface IUserService {
 
-    UserResDto createUser(UserReqDto reqDto);
+    UserResDto addUser(UserReqDto reqDto);
 }

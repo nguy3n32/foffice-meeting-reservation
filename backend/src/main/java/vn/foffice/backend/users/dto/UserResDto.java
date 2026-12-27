@@ -5,12 +5,13 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Getter
 @Setter
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE)
 public class UserResDto {
-    Long id;
+    UUID id;
 
     String username;
 
@@ -19,6 +20,8 @@ public class UserResDto {
     String fullName;
 
     RoleResDto role;
+
+    boolean changePassword;
 
     String createdBy;
     LocalDateTime createdAt;

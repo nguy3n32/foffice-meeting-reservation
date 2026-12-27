@@ -16,9 +16,9 @@ public class OpenApiConfiguration {
         final String schemeName = "bearer-jwt";
         return new OpenAPI()
                 .info(new Info()
-                        .title("Fin Track API")
+                        .title("MEETING ROOM RESERVATION API")
                         .version("v1.0.0")
-                        .description("API documentation for Bakery application"))
+                        .description("API documentation for Foffice application"))
                 .components(new Components()
                         .addSecuritySchemes(schemeName, new SecurityScheme()
                                 .name(schemeName)

@@ -3,6 +3,7 @@ package vn.foffice.backend.users.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
 import vn.foffice.backend.abstraction.BaseEntity;
 
 import java.time.LocalDateTime;
@@ -29,6 +30,9 @@ public class AppUser extends BaseEntity {
 
     @Column(name = "deleted_at")
     LocalDateTime deletedAt;
+
+    @Column(name = "change_password", nullable = false)
+    boolean changePassword;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "role_id")

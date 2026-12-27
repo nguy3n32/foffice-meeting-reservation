@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.ErrorResponseException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -132,6 +133,18 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ProblemDetail> handleErrorResponseException(ErrorResponseException ex) {
         log.error("ErrorResponseException: ", ex);
         return ResponseEntity.status(ex.getStatusCode()).body(ex.getBody());
+    }
+
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    public ResponseEntity<ProblemDetail> handleAuthorizationDeniedException(AuthorizationDeniedException ex) {
+        log.error("AuthorizationDeniedException: ", ex);
+        ProblemDetail pd = asProblemDetail(
+                ErrorStatus.FORBIDDEN,
+                "Người dùng không có quyền.",
+                ex.getMessage(),
+                null
+        );
+        return ResponseEntity.status(ErrorStatus.FORBIDDEN.getHttpStatusCode()).body(pd);
     }
 }
 
