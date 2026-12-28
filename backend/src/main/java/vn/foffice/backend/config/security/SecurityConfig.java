@@ -3,12 +3,17 @@ package vn.foffice.backend.config.security;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
@@ -20,6 +25,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import vn.foffice.backend.config.jwt.JwtAuthenticationEntryPoint;
 import vn.foffice.backend.config.jwt.JwtCustomDecoder;
 
+import java.util.List;
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -30,10 +37,30 @@ public class SecurityConfig {
     JwtCustomDecoder customDecoder;
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) {
+    @Order(1)
+    SecurityFilterChain authChain(HttpSecurity http, CorsConfigurationSource corsConfigSource) {
+        // Cookie endpoints require both a trusted Origin and a non-simple request header.
+        return http.securityMatcher("/api/auth/**")
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .cors(cors -> cors.configurationSource(corsConfigSource))
+                .csrf(AbstractHttpConfigurer::disable)
+                .authorizeHttpRequests(req -> req
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/refresh-token", "/api/auth/logout")
+                        .access((authentication, context) -> {
+                            var request = context.getRequest();
+                            var cors = corsConfigSource.getCorsConfiguration(request);
+                            return new AuthorizationDecision(cors != null
+                                    && cors.checkOrigin(request.getHeader("Origin")) != null
+                                    && "1".equals(request.getHeader("X-Auth-Request")));
+                        })
+                        .anyRequest().denyAll())
+                .build();
+    }
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http, CorsConfigurationSource corsConfigSource) {
         http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(req -> req
-                        .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated()
                 );
@@ -42,7 +69,7 @@ public class SecurityConfig {
                         .jwtAuthenticationConverter(jwtConverter()))
                 .authenticationEntryPoint(new JwtAuthenticationEntryPoint())
         );
-        http.cors(cors -> cors.configurationSource(corsConfigSource()));
+        http.cors(cors -> cors.configurationSource(corsConfigSource));
         return http.build();
     }
 
@@ -52,12 +79,13 @@ public class SecurityConfig {
     }
 
     @Bean
-    CorsConfigurationSource corsConfigSource() {
+    CorsConfigurationSource corsConfigSource(@Value("${auth.allowed-origins}") List<String> origins) {
         CorsConfiguration config = new CorsConfiguration();
-        config.addAllowedOrigin("*");
-        config.addAllowedMethod("*");
-        config.addAllowedHeader("*");
+        config.setAllowedOrigins(origins);
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Auth-Request"));
         config.setAllowCredentials(true);
+        config.validateAllowCredentials();
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", config);

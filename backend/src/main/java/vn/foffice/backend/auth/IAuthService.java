@@ -1,8 +1,11 @@
 package vn.foffice.backend.auth;
 
 import vn.foffice.backend.auth.dto.LogInReqDto;
-import vn.foffice.backend.auth.dto.LogInResDto;
+
+import java.util.Optional;
 
 public interface IAuthService {
-    LogInResDto login(LogInReqDto reqDto);
+    SessionTokens login(LogInReqDto reqDto);
+    Optional<SessionTokens> refresh(String raw);
+    void logout(String raw);
 }

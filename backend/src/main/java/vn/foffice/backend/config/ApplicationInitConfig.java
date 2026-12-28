@@ -61,7 +61,7 @@ public class ApplicationInitConfig {
                         .role(admin)
                         .build();
                 userRepository.save(user);
-                log.warn("admin user has been created with default password: {}, please change it", adminPassword);
+                log.warn("admin user has been created, please change the default password");
             }
             log.info("Khoi tao ung dung thanh cong .....");
         };

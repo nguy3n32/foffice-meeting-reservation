@@ -7,10 +7,14 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import vn.foffice.backend.auth.IAuthService;
+import vn.foffice.backend.auth.RefreshTokenRepository;
+import vn.foffice.backend.auth.SessionTokens;
 import vn.foffice.backend.auth.dto.LogInReqDto;
 import vn.foffice.backend.auth.dto.LogInResDto;
 import vn.foffice.backend.common.enums.EntityType;
@@ -24,11 +28,12 @@ import vn.foffice.backend.users.entity.AppRole;
 import vn.foffice.backend.users.entity.AppUser;
 import vn.foffice.backend.users.projection.PermissionProjection;
 
+import java.time.Clock;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -37,6 +42,8 @@ import static vn.foffice.backend.common.AppConstant.LOGIN_FAIL_MSG;
 import static vn.foffice.backend.config.exception.BusinessException.badRequest;
 
 @Service
+@Slf4j
+@Transactional
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class AuthServiceImpl implements IAuthService {
@@ -56,38 +63,64 @@ public class AuthServiceImpl implements IAuthService {
     @Value("${jwt.valid-duration}")
     protected long validDuration;
 
-    @NonFinal
-    @Value("${jwt.refreshable-duration}")
-    protected long refreshableDuration;
+    RefreshTokenRepository tokens;
+    Clock clock;
 
     @Override
-    public LogInResDto login(LogInReqDto loginReq) {
-        var user = userRepository.findByUsernameIgnoreCase(loginReq.username()).orElseThrow(
-                () -> badRequest(LOGIN_FAIL_MSG));
-
-        if (!passwordEncoder.matches(loginReq.password(), user.getPassword())) {
+    public SessionTokens login(LogInReqDto loginReq) {
+        var user = userRepository.findByUsernameIgnoreCase(loginReq.username())
+                .orElseThrow(() -> badRequest(LOGIN_FAIL_MSG));
+        if (user.getDeletedAt() != null || !passwordEncoder.matches(loginReq.password(), user.getPassword())) {
             throw badRequest(LOGIN_FAIL_MSG);
         }
+        tokens.lockUser(user.getId());
+        return issue(user);
+    }
 
-        var token = generateToken(user);
+    @Override
+    public Optional<SessionTokens> refresh(String raw) {
+        return tokens.lockToken(raw).flatMap(token -> {
+            if (token.disabled()) {
+                // Return normally so the transaction commits even though the controller returns 401.
+                if (tokens.recordReuse(token) == 3) {
+                    int revoked = tokens.revokeActive(token.userId());
+                    log.warn("Refresh token reuse for user {}, revoked {} sessions", token.userId(), revoked);
+                }
+                return Optional.empty();
+            }
+            if (!clock.instant().isBefore(token.expiresAt())) return Optional.empty();
+            tokens.disable(token, "ROTATED");
+            return userRepository.findById(token.userId())
+                    .filter(user -> user.getDeletedAt() == null)
+                    .map(this::issue);
+        });
+    }
 
-        return LogInResDto.builder()
+    @Override
+    public void logout(String raw) {
+        tokens.lockToken(raw).filter(token -> !token.disabled() && clock.instant().isBefore(token.expiresAt()))
+                .ifPresent(token -> tokens.disable(token, "LOGOUT"));
+    }
+
+    private SessionTokens issue(AppUser user) {
+        var login = LogInResDto.builder()
                 .username(user.getUsername())
                 .fullName(user.getFullName())
                 .role(user.getRole().getName())
-                .accessToken(token)
+                .accessToken(generateToken(user))
                 .build();
+        return tokens.issue(user.getId(), login);
     }
 
     private String generateToken(AppUser user) {
         JWSHeader jwsHeader = new JWSHeader(JWSAlgorithm.HS512);
 
+        Instant now = clock.instant();
         JWTClaimsSet jwtClaimsSet = new JWTClaimsSet.Builder()
                 .subject(user.getUsername())
                 .issuer("nguyennd.top")
-                .issueTime(new Date())
-                .expirationTime(new Date(
-                        Instant.now().plus(validDuration, ChronoUnit.SECONDS).toEpochMilli()))
+                .issueTime(Date.from(now))
+                .expirationTime(Date.from(now.plusSeconds(validDuration)))
                 .jwtID(UUID.randomUUID().toString())
                 .claim("roles", buildRoles(user.getRole()))
                 .claim("scope", buildScope(user))
