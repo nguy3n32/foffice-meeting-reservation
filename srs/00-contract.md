@@ -1,0 +1,18 @@
+# 00 · Quy ước API và nhất quán dữ liệu
+
+Đường dẫn tương đối dưới `/api/meeting/v1`. HTTPS, Authorization Bearer JWT trừ đăng ký. Các đường dẫn tuyệt đối dưới `/api/auth` áp dụng cơ chế xác thực riêng theo [01](01-access.md). Mọi API yêu cầu phân quyền trên toàn hệ thống phải kiểm tra changePassword theo [ACCT-02](01-access.md). Khi cờ bật trả 403 PASSWORD_CHANGE_REQUIRED trước khi xử lý nghiệp vụ, kể cả GET /me. JSON camelCase. GET nhận query sau dấu ?, các method khác nhận JSON. Path {id} là UUID của tài nguyên ngay trước nó. Ký hiệu → chỉ kiểu của data. Thành công 200 trừ khi ghi 201. Theo BaseResponse của backend và mở rộng ProblemDetail cho lỗi nghiệp vụ.
+
+```json
+{"status":200,"message":"success","data":{"available":true,"reasons":[]}}
+```
+```json
+{"type":"about:blank","title":"Conflict","status":409,"detail":"Phòng vừa được đặt","code":"SLOT_CONFLICT","fields":[{"path":"startAt","code":"OVERLAP"}],"decisionIds":[]}
+```
+
+- Cú pháp DTO dùng name:type, ? sau tên là có thể bỏ, không gửi null. A+B ghép trường cùng cấp. [T] là mảng, | là enum chuỗi. s chuỗi trim khác rỗng, i số nguyên, n số thập phân, b boolean, u UUID, d YYYY-MM-DD, t RFC3339 có offset. Lưu UTC, hiển thị theo zone IANA của tòa nhà. Khoảng [from,to) có from < to. Tiền i VND không âm, tỷ lệ n từ 0 đến 1. Bỏ qua trường lạ khi đọc, từ chối khi ghi.
+- range là bí danh của date range bên dưới. Entity = {id:u,version:i}. PUT thay toàn bộ trường ghi được. Mọi PUT và lệnh sửa tài nguyên hiện hữu kể cả POST hành động gửi If-Match là version dạng "3". Thiếu trả 428, lệch trả 412 VERSION_CONFLICT. FE tải lại trước khi sửa tiếp. Tạo con thay đổi đơn dùng version đơn. Mọi POST, PUT gửi Idempotency-Key UUID, giữ nguyên khi thử lại cùng nội dung. BE đảm bảo duy nhất theo người gọi, method, path, key. Sau kiểm quyền, phát lại kết quả đã commit trước kiểm version, khác payload trả 409 KEY_REUSED. Đăng ký dùng phạm vi ẩn danh.
+- Page<T> = {items:[T],page:i,size:i,total:i}. Query thêm page từ 0, size 1–100 mặc định 20, mặc định page 0. Trừ thứ tự riêng từng module, sắp createdAt giảm rồi id tăng, lịch theo startAt tăng rồi id. Không có dữ liệu trả mảng rỗng. Bộ lọc kết hợp AND.
+- 400 INVALID_INPUT kèm fields cho sai kiểu/thiếu trường. 401 đăng nhập lại, 403 FORBIDDEN thiếu quyền, 404 NOT_FOUND không tồn tại hoặc ngoài phạm vi. 409 xung đột dữ liệu, FE làm mới. 422 vi phạm nghiệp vụ, hiển thị theo code. 422 POLICY_UNRESOLVED kèm decisionIds cho quy tắc chưa duyệt, CONFIG_MISSING khi thiếu cấu hình đã duyệt. Không ghi dở dang. Lỗi 5xx hoặc mất mạng thử lại cùng key. Mã riêng từng SRS dùng 422 nếu không ghi khác.
+- Quy ước ghi cấu hình X trong các module là GET /x?buildingId:u → Page<X>, POST /x Input → 201 X, PUT /x/{id} Input → X. X = Entity + Input. Chỉ Admin trừ khi chỉ định. Lưu phiên bản cũ, không sửa hồi tố. Hiệu lực date range = {validFrom:d,validTo?:d}, bỏ cuối nghĩa là vô hạn, cuối loại trừ. Không chồng khoảng cùng khóa nghiệp vụ (409 EFFECTIVE_OVERLAP).
+- Mỗi bảng có UUID, createdAt/By, updatedAt/By, version. FK theo trường Id. Đơn thuộc một phòng, gói, user, có thể thuộc một hợp đồng. Một đơn có nhiều giao dịch tiền, giờ, thông báo, lịch sử trạng thái. Lưu số người trên đơn, chưa thu danh sách từng người. Không xóa dữ liệu đã tham chiếu.
+- Thiết kế một DB PostgreSQL, cùng transaction cho lịch, đơn, sổ giờ, thu tiền, audit và outbox. Khóa phòng theo UUID tăng dần rồi đơn, hợp đồng và số dư liên quan, đọc lại sau khóa. Mọi writer kể cả job và lịch nội bộ theo cùng thứ tự. Kiểm phiên bản cấu hình khi commit. Vi phạm bất kỳ bước nào rollback toàn bộ. Chỉ gửi ra ngoài sau commit. Test chèn lỗi sau khi giữ giờ phải không còn đơn, giữ chỗ, bút toán hay sự kiện mồ côi.

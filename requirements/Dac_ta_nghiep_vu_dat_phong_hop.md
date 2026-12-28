@@ -5,27 +5,27 @@ CHỨC NĂNG QUẢN LÝ VÀ ĐẶT PHÒNG HỌP
 Tài liệu yêu cầu nghiệp vụ dành cho Business Analyst, Developer và AI
 Coding
 
-Phiên bản: 1.0 \| Ngày lập: 23/12/2026
+Phiên bản: 1.0 | Ngày lập: 23/12/2026
 
 TÀI LIỆU DỰ THẢO -- CẦN XÁC NHẬN CÁC CHÍNH SÁCH CÒN MỞ
 
 ## QUẢN LÝ TÀI LIỆU
 
-| Thuộc tính \| Mô tả \|
+| Thuộc tính | Mô tả |
 
-| --- \| --- \|
+| --- | --- |
 
-| Tên module \| Quản lý và đặt phòng họp / Meeting Room Booking \|
+| Tên module | Quản lý và đặt phòng họp / Meeting Room Booking |
 
-| Mục tiêu \| Số hóa việc tra cứu phòng, đặt lịch, tính giá, thu tiền
-  cọc, quản lý quyền lợi giờ miễn phí và vận hành tại tòa nhà. \|
+| Mục tiêu | Số hóa việc tra cứu phòng, đặt lịch, tính giá, thu tiền
+  cọc, quản lý quyền lợi giờ miễn phí và vận hành tại tòa nhà. |
 
-| Đối tượng đọc \| Chủ đầu tư/ban quản lý, lễ tân, kế toán, Business
-  Analyst, Developer, AI Coding. \|
+| Đối tượng đọc | Chủ đầu tư/ban quản lý, lễ tân, kế toán, Business
+  Analyst, Developer, AI Coding. |
 
-| Phiên bản \| 1.0 -- Bản tổng hợp từ mô tả nghiệp vụ ban đầu. \|
+| Phiên bản | 1.0 -- Bản tổng hợp từ mô tả nghiệp vụ ban đầu. |
 
-| Phạm vi \| Ứng dụng khách hàng và màn hình quản trị nội bộ. \|
+| Phạm vi | Ứng dụng khách hàng và màn hình quản trị nội bộ. |
 
 ## 1. MỤC TIÊU VÀ PHẠM VI
 
@@ -41,17 +41,17 @@ phải sửa mã nguồn.
 
 ## 2. DANH MỤC PHÒNG VÀ DỊCH VỤ
 
-| Phòng \| Diện tích \| Sức chứa tối đa \| Trang thiết bị/dịch vụ \|
+| Phòng | Diện tích | Sức chứa tối đa | Trang thiết bị/dịch vụ |
 
-| --- \| --- \| --- \| --- \|
+| --- | --- | --- | --- |
 
-| Phòng họp lớn \| 45 m² \| 40 người \| 01 máy chiếu, 02 TV, máy lạnh,
-  nước bình và ly. \|
+| Phòng họp lớn | 45 m² | 40 người | 01 máy chiếu, 02 TV, máy lạnh,
+  nước bình và ly. |
 
-| Phòng họp nhỏ \| 25 m² \| 10 người \| Màn hình tương tác trực tuyến
-  (tùy gói), máy lạnh; lựa chọn dịch vụ nước theo gói. \|
+| Phòng họp nhỏ | 25 m² | 10 người | Màn hình tương tác trực tuyến
+  (tùy gói), máy lạnh; lựa chọn dịch vụ nước theo gói. |
 
-| Phòng sự kiện \| 65 m² \| 55 người \| Màn hình tương tác 86 inch. \|
+| Phòng sự kiện | 65 m² | 55 người | Màn hình tương tác 86 inch. |
 
 Lưu ý: Người dùng cung cấp diện tích phòng họp nhỏ là "25m3". Tài liệu
 tạm chuẩn hóa thành 25 m² vì diện tích mặt bằng thông thường được biểu
@@ -63,25 +63,25 @@ Toàn bộ đơn giá dưới đây là đơn giá CHƯA bao gồm VAT 10%. Khi 
 giá, tính tổng tiền, tính tiền đặt cọc và hiển thị cho khách hàng, hệ
 thống phải cộng VAT 10%.
 
-| Phòng/gói \| Nội dung dịch vụ \| Trong giờ (chưa VAT) \| Ngoài giờ
-  (chưa VAT) \|
+| Phòng/gói | Nội dung dịch vụ | Trong giờ (chưa VAT) | Ngoài giờ
+  (chưa VAT) |
 
-| --- \| --- \| --- \| --- \|
+| --- | --- | --- | --- |
 
-| Phòng họp lớn \| Máy chiếu, 02 TV, máy lạnh, nước bình và ly \|
-  500.000 đ/giờ \| 750.000 đ/giờ \|
+| Phòng họp lớn | Máy chiếu, 02 TV, máy lạnh, nước bình và ly |
+  500.000 đ/giờ | 750.000 đ/giờ |
 
-| Phòng nhỏ -- TH1 \| Nước bình và ly + màn hình tương tác \| 300.000
-  đ/giờ \| 450.000 đ/giờ \|
+| Phòng nhỏ -- TH1 | Nước bình và ly + màn hình tương tác | 300.000
+  đ/giờ | 450.000 đ/giờ |
 
-| Phòng nhỏ -- TH2 \| Nước đóng chai + màn hình tương tác \| 350.000
-  đ/giờ \| 450.000 đ/giờ \|
+| Phòng nhỏ -- TH2 | Nước đóng chai + màn hình tương tác | 350.000
+  đ/giờ | 450.000 đ/giờ |
 
-| Phòng nhỏ -- TH3 \| Nước bình và ly, không sử dụng màn hình tương tác
-  \| 250.000 đ/giờ \| 350.000 đ/giờ \|
+| Phòng nhỏ -- TH3 | Nước bình và ly, không sử dụng màn hình tương tác
+  | 250.000 đ/giờ | 350.000 đ/giờ |
 
-| Phòng sự kiện \| Màn hình tương tác 86 inch \| 600.000 đ/giờ \|
-  800.000 đ/giờ \|
+| Phòng sự kiện | Màn hình tương tác 86 inch | 600.000 đ/giờ |
+  800.000 đ/giờ |
 
 ## 4. QUY TẮC TÍNH GIÁ VÀ VAT
 
@@ -106,19 +106,19 @@ thống phải cộng VAT 10%.
 Ví dụ: Xem phòng, đặt phòng, xem giờ miễn phí, lịch sử, hủy theo chính
 sách. phòng họp lớn 03 giờ trong giờ hoạt động.
 
-| Khoản mục \| Cách tính \| Số tiền \|
+| Khoản mục | Cách tính | Số tiền |
 
-| --- \| --- \| --- \|
+| --- | --- | --- |
 
-| Tiền thuê chưa VAT \| 500.000 × 3 \| 1.500.000 đ \|
+| Tiền thuê chưa VAT | 500.000 × 3 | 1.500.000 đ |
 
-| VAT 10% \| 1.500.000 × 10% \| 150.000 đ \|
+| VAT 10% | 1.500.000 × 10% | 150.000 đ |
 
-| Tổng tiền đã VAT \| 1.500.000 + 150.000 \| 1.650.000 đ \|
+| Tổng tiền đã VAT | 1.500.000 + 150.000 | 1.650.000 đ |
 
-| Tiền cọc 30% \| 1.650.000 × 30% \| 495.000 đ \|
+| Tiền cọc 30% | 1.650.000 × 30% | 495.000 đ |
 
-| Còn phải thanh toán \| 1.650.000 -- 495.000 \| 1.155.000 đ \|
+| Còn phải thanh toán | 1.650.000 -- 495.000 | 1.155.000 đ |
 
 Giao diện đặt phòng phải hiển thị riêng: tiền thuê chưa VAT, VAT 10%,
 tổng tiền đã VAT, tỷ lệ và số tiền cọc, số tiền còn lại. Không được tính
@@ -141,25 +141,25 @@ bổ VAT cần được thống nhất với kế toán trước khi triển kha
 
 ## 5. PHÂN LOẠI KHÁCH HÀNG VÀ QUYỀN LỢI
 
-| Tiêu chí \| Xem phòng, đặt phòng, xem giờ miễn phí, lịch sử, hủy theo
-  chính sách. văn phòng \| Khách bên ngoài \|
+| Tiêu chí | Xem phòng, đặt phòng, xem giờ miễn phí, lịch sử, hủy theo
+  chính sách. văn phòng | Khách bên ngoài |
 
-| --- \| --- \| --- \|
+| --- | --- | --- |
 
-| Tài khoản \| Tài khoản liên kết với hồ sơ/hợp đồng thuê còn hiệu lực.
-  \| Tài khoản đăng ký trên ứng dụng. \|
+| Tài khoản | Tài khoản liên kết với hồ sơ/hợp đồng thuê còn hiệu lực.
+  | Tài khoản đăng ký trên ứng dụng. |
 
-| Đặt phòng \| Được đặt các loại phòng theo quyền được cấp. \| Được đặt
-  các loại phòng được mở bán. \|
+| Đặt phòng | Được đặt các loại phòng theo quyền được cấp. | Được đặt
+  các loại phòng được mở bán. |
 
-| Giờ miễn phí \| Có quyền lợi giờ miễn phí đối với phòng họp nhỏ theo
-  gói hợp đồng. \| Không áp dụng. \|
+| Giờ miễn phí | Có quyền lợi giờ miễn phí đối với phòng họp nhỏ theo
+  gói hợp đồng. | Không áp dụng. |
 
-| Thanh toán \| Trừ giờ miễn phí; phần phát sinh xử lý theo chính sách
-  được cấu hình. \| Đặt cọc 30% tổng tiền đã bao gồm VAT. \|
+| Thanh toán | Trừ giờ miễn phí; phần phát sinh xử lý theo chính sách
+  được cấu hình. | Đặt cọc 30% tổng tiền đã bao gồm VAT. |
 
-| Thông báo \| Thông báo qua ứng dụng; email nếu cấu hình. \| Thông báo
-  qua ứng dụng và email khách; email và app cho lễ tân. \|
+| Thông báo | Thông báo qua ứng dụng; email nếu cấu hình. | Thông báo
+  qua ứng dụng và email khách; email và app cho lễ tân. |
 
 ## 6. NGHIỆP VỤ KHÁCH THUÊ VĂN PHÒNG
 
@@ -307,31 +307,31 @@ làm tròn thời lượng; thời gian tối thiểu/tối đa mỗi lần đ�
 
 ## 11. TRẠNG THÁI ĐƠN ĐẶT PHÒNG
 
-| Trạng thái \| Ý nghĩa / điều kiện \|
+| Trạng thái | Ý nghĩa / điều kiện |
 
-| --- \| --- \|
+| --- | --- |
 
-| Draft \| Khách đang nhập thông tin, chưa gửi yêu cầu. \|
+| Draft | Khách đang nhập thông tin, chưa gửi yêu cầu. |
 
-| Pending Payment \| Đơn đã tạo, chờ khách thanh toán cọc. \|
+| Pending Payment | Đơn đã tạo, chờ khách thanh toán cọc. |
 
-| Pending Verification \| Khách khai báo đã chuyển khoản; chờ đối
-  soát/xác minh. \|
+| Pending Verification | Khách khai báo đã chuyển khoản; chờ đối
+  soát/xác minh. |
 
-| Confirmed \| Đã xác nhận cọc hoặc được xác nhận theo chính sách khách
-  thuê. \|
+| Confirmed | Đã xác nhận cọc hoặc được xác nhận theo chính sách khách
+  thuê. |
 
-| Checked In \| Khách đã đến và nhận phòng. \|
+| Checked In | Khách đã đến và nhận phòng. |
 
-| Completed \| Cuộc họp đã kết thúc. \|
+| Completed | Cuộc họp đã kết thúc. |
 
-| Cancelled \| Đơn đã bị hủy. \|
+| Cancelled | Đơn đã bị hủy. |
 
-| No-show \| Khách không đến sử dụng. \|
+| No-show | Khách không đến sử dụng. |
 
-| Rejected \| Lễ tân/Quản lý từ chối yêu cầu. \|
+| Rejected | Lễ tân/Quản lý từ chối yêu cầu. |
 
-| Expired \| Hết thời gian giữ chỗ/thanh toán. \|
+| Expired | Hết thời gian giữ chỗ/thanh toán. |
 
 Cần định nghĩa chuyển trạng thái hợp lệ, quyền được chuyển trạng thái và
 hành động phát sinh tương ứng (giải phóng lịch, hoàn giờ miễn phí, ghi
@@ -340,21 +340,21 @@ tất cả nhóm khách.
 
 ## 12. THÔNG BÁO
 
-| Người nhận \| Kênh \| Nội dung \|
+| Người nhận | Kênh | Nội dung |
 
-| --- \| --- \| --- \|
+| --- | --- | --- |
 
-| Lễ tân \| Email \| Thông tin khách, phòng, thời gian, số người, gói
-  dịch vụ, tổng tiền, VAT, cọc và trạng thái. \|
+| Lễ tân | Email | Thông tin khách, phòng, thời gian, số người, gói
+  dịch vụ, tổng tiền, VAT, cọc và trạng thái. |
 
-| Lễ tân \| Thông báo trên app quản lý \| Có yêu cầu đặt phòng mới;
-  trạng thái thanh toán/xác nhận/hủy. \|
+| Lễ tân | Thông báo trên app quản lý | Có yêu cầu đặt phòng mới;
+  trạng thái thanh toán/xác nhận/hủy. |
 
-| Khách hàng \| Thông báo trên app \| Tiếp nhận yêu cầu, chờ thanh toán,
-  xác nhận, thay đổi hoặc hủy lịch. \|
+| Khách hàng | Thông báo trên app | Tiếp nhận yêu cầu, chờ thanh toán,
+  xác nhận, thay đổi hoặc hủy lịch. |
 
-| Khách hàng \| Email \| Chi tiết lịch đặt, thông tin thanh toán, tiền
-  cọc, số tiền còn lại và hướng dẫn sử dụng phòng. \|
+| Khách hàng | Email | Chi tiết lịch đặt, thông tin thanh toán, tiền
+  cọc, số tiền còn lại và hướng dẫn sử dụng phòng. |
 
 Thông báo phải được gửi theo sự kiện; lưu lịch sử gửi, trạng thái gửi
 thành công/thất bại và cho phép gửi lại khi lỗi.
@@ -389,36 +389,36 @@ thành công/thất bại và cho phép gửi lại khi lỗi.
 
 ## 14. CẤU TRÚC DỮ LIỆU ĐỀ XUẤT
 
-| Bảng dữ liệu \| Mục đích \|
+| Bảng dữ liệu | Mục đích |
 
-| --- \| --- \|
+| --- | --- |
 
-| meeting_rooms \| Danh mục phòng, sức chứa, diện tích, trạng thái. \|
+| meeting_rooms | Danh mục phòng, sức chứa, diện tích, trạng thái. |
 
-| meeting_room_services \| Thiết bị, dịch vụ và các gói dịch vụ. \|
+| meeting_room_services | Thiết bị, dịch vụ và các gói dịch vụ. |
 
-| meeting_room_pricing \| Giá theo phòng/gói/khung giờ/ngày áp dụng. \|
+| meeting_room_pricing | Giá theo phòng/gói/khung giờ/ngày áp dụng. |
 
-| meeting_bookings \| Thông tin đơn đặt phòng, thời gian, khách, trạng
-  thái, snapshot giá. \|
+| meeting_bookings | Thông tin đơn đặt phòng, thời gian, khách, trạng
+  thái, snapshot giá. |
 
-| meeting_booking_attendees \| Số lượng và thông tin người tham dự (nếu
-  cần quản lý chi tiết). \|
+| meeting_booking_attendees | Số lượng và thông tin người tham dự (nếu
+  cần quản lý chi tiết). |
 
-| meeting_payments \| Tiền cọc, thanh toán còn lại, giao dịch, chứng từ,
-  trạng thái đối soát. \|
+| meeting_payments | Tiền cọc, thanh toán còn lại, giao dịch, chứng từ,
+  trạng thái đối soát. |
 
-| tenant_meeting_credits \| Chính sách và số dư giờ miễn phí theo khách
-  thuê/hợp đồng. \|
+| tenant_meeting_credits | Chính sách và số dư giờ miễn phí theo khách
+  thuê/hợp đồng. |
 
-| meeting_credit_transactions \| Sổ giao dịch cộng/trừ/hoàn/điều chỉnh
-  giờ miễn phí. \|
+| meeting_credit_transactions | Sổ giao dịch cộng/trừ/hoàn/điều chỉnh
+  giờ miễn phí. |
 
-| meeting_notifications \| Lịch sử thông báo email/app. \|
+| meeting_notifications | Lịch sử thông báo email/app. |
 
-| meeting_room_blackouts \| Lịch khóa phòng, bảo trì, sự kiện nội bộ. \|
+| meeting_room_blackouts | Lịch khóa phòng, bảo trì, sự kiện nội bộ. |
 
-| audit_logs \| Nhật ký thao tác của nhân viên/Admin. \|
+| audit_logs | Nhật ký thao tác của nhân viên/Admin. |
 
 Yêu cầu dữ liệu: lưu snapshot đơn giá, thuế suất, tổng tiền và chính
 sách tại thời điểm đặt; không tính lại đơn cũ theo bảng giá mới. Lưu
@@ -426,25 +426,25 @@ thời gian tạo/cập nhật, người thao tác và múi giờ thống nhất
 
 ## 15. PHÂN QUYỀN
 
-| Vai trò \| Quyền chính \|
+| Vai trò | Quyền chính |
 
-| --- \| --- \|
+| --- | --- |
 
 | Xem phòng, đặt phòng, xem giờ miễn phí, lịch sử, hủy theo chính sách.
-  \| Xem phòng, đặt phòng, xem giờ miễn phí, lịch sử, hủy theo chính
-  sách. \|
+  | Xem phòng, đặt phòng, xem giờ miễn phí, lịch sử, hủy theo chính
+  sách. |
 
-| Khách bên ngoài \| Đăng ký, đặt phòng, thanh toán cọc, xem lịch và
-  trạng thái đơn của mình. \|
+| Khách bên ngoài | Đăng ký, đặt phòng, thanh toán cọc, xem lịch và
+  trạng thái đơn của mình. |
 
-| Lễ tân \| Xem và xử lý lịch, xác minh thanh toán, tạo đặt hộ,
-  check-in/check-out, gửi thông báo. \|
+| Lễ tân | Xem và xử lý lịch, xác minh thanh toán, tạo đặt hộ,
+  check-in/check-out, gửi thông báo. |
 
-| Quản lý tòa nhà \| Duyệt/từ chối theo phân quyền, khóa phòng, điều
-  chỉnh vận hành, xem báo cáo. \|
+| Quản lý tòa nhà | Duyệt/từ chối theo phân quyền, khóa phòng, điều
+  chỉnh vận hành, xem báo cáo. |
 
-| Admin hệ thống \| Cấu hình phòng, giá, VAT, khung giờ, tỷ lệ cọc,
-  người dùng và phân quyền. \|
+| Admin hệ thống | Cấu hình phòng, giá, VAT, khung giờ, tỷ lệ cọc,
+  người dùng và phân quyền. |
 
 ## 16. TIÊU CHÍ NGHIỆM THU (ACCEPTANCE CRITERIA)
 
@@ -488,52 +488,38 @@ thời gian tạo/cập nhật, người thao tác và múi giờ thống nhất
 
 ## 17. CÁC VẤN ĐỀ CẦN CHỦ NGHIỆP VỤ XÁC NHẬN
 
-| STT \| Vấn đề cần quyết định \| Đề xuất / ghi chú \|
+| STT | Vấn đề cần quyết định | Đề xuất / ghi chú |
+| --- | --- | --- |
+| 1 | Khung giờ trong giờ và ngoài giờ | Cần cung cấp giờ bắt đầu/kết thúc; quy định cuối tuần/ngày lễ. |
+| 2 | Đơn vị tính thời gian | Chọn giờ tròn, block 30 phút hoặc 15 phút; đề xuất block 30 phút. |
+| 3 | Giới hạn tích lũy giờ miễn phí | Giờ miễn phí chỉ áp dụng cho Phòng họp nhỏ -- TH3. Cần xác nhận giới hạn tích lũy. |
+| 4 | Hủy lịch của khách thuê | Xác nhận cách tính đủ 12 giờ; có hoàn giờ nếu hủy đúng hạn không. |
+| 5 | Khách bên ngoài hủy/đổi lịch | Quy định hoàn cọc, phí hủy, đổi lịch và trường hợp tòa nhà hủy. |
+| 6 | Thời hạn giữ chỗ chờ cọc | Ví dụ 15/30 phút hay thời hạn khác; quá hạn tự giải phóng lịch. |
 
-| --- \| --- \| --- \|
+| 7 | Xác nhận tiền cọc | Tích hợp đối soát ngân hàng hay lễ tân xác
+  nhận thủ công. |
 
-| 1 \| Khung giờ trong giờ và ngoài giờ \| Cần cung cấp giờ bắt đầu/kết
-  thúc; quy định cuối tuần/ngày lễ. \|
+| 8 | Thanh toán phần còn lại | Thu trước cuộc họp, khi check-in hay
+  sau khi kết thúc. |
 
-| 2 \| Đơn vị tính thời gian \| Chọn giờ tròn, block 30 phút hoặc 15
-  phút; đề xuất block 30 phút. \|
+| 9 | Khung giờ giao nhau | Nếu lịch qua cả trong giờ và ngoài giờ thì
+  chia giá theo từng đoạn hay áp dụng một mức. |
 
-| 3 \| Giới hạn tích lũy giờ miễn phí \| Giờ miễn phí chỉ áp dụng cho
-  Phòng họp nhỏ -- TH3. Cần xác nhận giới hạn tích lũy. \|
+| 10 | Thời gian đệm giữa các lịch | Có cần thời gian chuẩn bị/vệ sinh
+  phòng không. |
 
-| 4 \| Hủy lịch của khách thuê \| Xác nhận cách tính đủ 12 giờ; có hoàn
-  giờ nếu hủy đúng hạn không. \|
+| 11 | Thuế VAT | Tạm áp dụng 10% theo yêu cầu; kế toán xác nhận cách
+  xuất hóa đơn và quy tắc làm tròn. |
 
-| 5 \| Khách bên ngoài hủy/đổi lịch \| Quy định hoàn cọc, phí hủy, đổi
-  lịch và trường hợp tòa nhà hủy. \|
+| 12 | Đơn vị diện tích phòng nhỏ | Xác nhận thông tin 25 m² (người
+  dùng nhập 25m3). |
 
-| 6 \| Thời hạn giữ chỗ chờ cọc \| Ví dụ 15/30 phút hay thời hạn khác;
-  quá hạn tự giải phóng lịch. \|
+| 13 | Xem phòng, đặt phòng, xem giờ miễn phí, lịch sử, hủy theo chính
+  sách. đặt phòng vượt giờ miễn phí | Xác định giá áp dụng, VAT và quy
 
-| 7 \| Xác nhận tiền cọc \| Tích hợp đối soát ngân hàng hay lễ tân xác
-  nhận thủ công. \|
-
-| 8 \| Thanh toán phần còn lại \| Thu trước cuộc họp, khi check-in hay
-  sau khi kết thúc. \|
-
-| 9 \| Khung giờ giao nhau \| Nếu lịch qua cả trong giờ và ngoài giờ thì
-  chia giá theo từng đoạn hay áp dụng một mức. \|
-
-| 10 \| Thời gian đệm giữa các lịch \| Có cần thời gian chuẩn bị/vệ sinh
-  phòng không. \|
-
-| 11 \| Thuế VAT \| Tạm áp dụng 10% theo yêu cầu; kế toán xác nhận cách
-  xuất hóa đơn và quy tắc làm tròn. \|
-
-| 12 \| Đơn vị diện tích phòng nhỏ \| Xác nhận thông tin 25 m² (người
-  dùng nhập 25m3). \|
-
-| 13 \| Xem phòng, đặt phòng, xem giờ miễn phí, lịch sử, hủy theo chính
-  sách. đặt phòng vượt giờ miễn phí \| Xác định giá áp dụng, VAT và quy
-  trình thanh toán phần vượt. \|
-
-| 14 \| Thông tin xuất hóa đơn \| Xác định có bắt buộc lấy tên công ty,
-  mã số thuế, địa chỉ ngay khi đặt hay không. \|
+| 14 | Thông tin xuất hóa đơn | Xác định có bắt buộc lấy tên công ty,
+  mã số thuế, địa chỉ ngay khi đặt hay không. |
 
 ## 18. HƯỚNG DẪN CHO DEVELOPER / AI CODING
 
