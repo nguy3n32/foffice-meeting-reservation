@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B09](B09-quan-tri.md)
 - **Phạm vi** ACCT-01 · POST /contracts/{id}/accounts, /accounts/link và /accounts/{memberId}/reissue-password dưới cùng hợp đồng
 
@@ -14,7 +14,13 @@ B09 --> B10
 B10 --> B11
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+access/IMemberService.java, access/dto/LinkDto.java, access/impl/MemberController.java, access/impl/MemberServiceImpl.java.
+
+Kiểm tra bằng Member, gửi lại và rollback JAR. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Tạo access/{IMemberContract,IMemberService,MemberRepository}.java, access/impl/{MemberController,MemberServiceImpl}.java, access/dto/{NewCustomerDto,ExistingCustomerDto}.java, T/access/ContractMemberTest.java. Tái sử dụng MemberDto B08 và factory B09.
 
@@ -52,5 +58,5 @@ if (count == 0) throw alreadyLinked();
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Chạy đủ bảy ca ACCT-01. Thêm test version Member cũ, cùng profile hai hợp đồng, resend và đổi mật khẩu đồng thời, rollback không user mồ côi. Kiểm không gọi dịch vụ cấp giờ.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Chạy đủ bảy ca ACCT-01. Thêm test version Member cũ, cùng profile hai hợp đồng, resend và đổi mật khẩu đồng thời, rollback không user mồ côi. Kiểm không gọi dịch vụ cấp giờ.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

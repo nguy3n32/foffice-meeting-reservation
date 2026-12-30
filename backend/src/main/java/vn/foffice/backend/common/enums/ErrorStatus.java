@@ -11,6 +11,7 @@ public enum ErrorStatus {
     FORBIDDEN(403, "Forbidden"),
     INTERNAL_SERVER_ERROR(500, "Internal Server Error"),
     DATABASE_ERROR(501, "Internal Server Error"),
+    ACCEPTED(202, "Accepted"), PRECONDITION_FAILED(412, "Version conflict"), UNPROCESSABLE(422, "Invalid"), PRECONDITION_REQUIRED(428, "Required"), RATE_LIMITED(429, "Rate limited"),
     CONFLICT(409, "Conflict");
 
     private final int code;

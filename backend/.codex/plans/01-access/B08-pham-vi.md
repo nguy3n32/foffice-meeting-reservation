@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B05](B05-xac-thuc.md)
 - **Phạm vi** 01, 05 · GET /me, /account-contracts, /contracts/{id}/account-context, /contracts/{id}/accounts
 
@@ -14,7 +14,13 @@ B05 --> B08
 B08 --> B09
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+access/ISaleCatalog.java, access/AccessRepository.java, access/dto/AccessDtos.java, access/impl/AccessQueryController.java.
+
+Kiểm tra bằng registrationAndExistingCustomerScope, managerCreatesAndLinksWithinBuilding. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Tạo access/{IAccessQueryContract,IAccessQueryService,AccessRepository,ISaleCatalog}.java, access/impl/{AccessQueryController,AccessQueryServiceImpl,ScopeResolver}.java, access/dto/{MeDto,ScopeDto,ContextDto,MemberDto}.java, T/access/ScopeResolverTest.java.
 
@@ -49,5 +55,5 @@ boolean current = !today.isBefore(validFrom)
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Test hai tòa, hợp đồng cùng tenant, ngày hết hạn đúng nửa đêm địa phương, accountActive khác changePassword, RECEPTION không được đọc context, tổng trang không lộ dữ liệu tòa khác.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Test hai tòa, hợp đồng cùng tenant, ngày hết hạn đúng nửa đêm địa phương, accountActive khác changePassword, RECEPTION không được đọc context, tổng trang không lộ dữ liệu tòa khác.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

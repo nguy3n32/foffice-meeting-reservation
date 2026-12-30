@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B06](B06-doi-mat-khau.md)
 - **Phạm vi** ACCT-04 · POST /api/auth/forgot-password và /api/auth/forgot-password/confirm
 
@@ -14,7 +14,13 @@ B06 --> B07
 B07 --> B11
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+auth/IRecoveryService.java, auth/dto/RecoveryDtos.java, auth/impl/RecoveryServiceImpl.java, auth/impl/RecoveryController.java.
+
+Kiểm tra bằng OTP đồng thời và SMTP loopback. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Tạo auth/{IRecoveryContract,IRecoveryService,RecoveryLimitRepository}.java, auth/impl/{RecoveryController,RecoveryServiceImpl}.java, auth/dto/{RecoveryReqDto,RecoveryTicketDto,RecoveryConfirmDto,RecoveryResultDto}.java, T/auth/RecoveryFlowTest.java. Sửa config/security/SecurityConfig.java.
 
@@ -50,5 +56,5 @@ return RecoveryOutcome.queued();
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Test email không tồn tại, ban đầu vẫn login được, mã cũ sau resend, đổi email hoặc đổi mật khẩu, rollback khi outbox lỗi, confirm đồng thời, retry cùng key, không lộ mã trong response.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Test email không tồn tại, ban đầu vẫn login được, mã cũ sau resend, đổi email hoặc đổi mật khẩu, rollback khi outbox lỗi, confirm đồng thời, retry cùng key, không lộ mã trong response.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

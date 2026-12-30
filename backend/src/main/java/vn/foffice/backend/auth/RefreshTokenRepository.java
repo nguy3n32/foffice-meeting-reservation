@@ -79,11 +79,15 @@ public class RefreshTokenRepository {
     }
 
     public int revokeActive(UUID userId) {
+        return revokeActive(userId, "REUSE");
+    }
+
+    public int revokeActive(UUID userId, String reason) {
         Timestamp now = Timestamp.from(clock.instant());
         return jdbc.sql("""
-                UPDATE refresh_tokens SET disabled_at = ?, disabled_reason = 'REUSE'
+                UPDATE refresh_tokens SET disabled_at = ?, disabled_reason = ?
                 WHERE user_id = ? AND disabled_at IS NULL AND expires_at > ?
-                """).params(now, userId, now).update();
+                """).params(now, reason, userId, now).update();
     }
 
     private byte[] digest(String raw) {

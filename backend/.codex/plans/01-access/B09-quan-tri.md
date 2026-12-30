@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B08](B08-pham-vi.md)
 - **Phạm vi** 01 · POST /registrations, GET /accounts, PUT /accounts/{id}, POST /api/user
 
@@ -14,7 +14,13 @@ B08 --> B09
 B09 --> B10
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+users/IAccountService.java, users/IUserService.java, users/UserContract.java, users/dto/AccountDtos.java, users/dto/UserReqDto.java, users/impl/AccountController.java, users/impl/AccountServiceImpl.java, users/impl/UserController.java, users/impl/UserServiceImpl.java.
+
+Kiểm tra bằng Admin, LAST_ADMIN và đăng ký đồng thời. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Tạo users/{IAccountContract,IAccountService,GrantRepository}.java, users/impl/{AccountController,AccountServiceImpl}.java, users/dto/{RegistrationDto,AccountDto,GrantDto,UpdateAccountDto}.java, T/users/AccountTest.java. Sửa users/{UserContract,IUserService,dto/UserReqDto,impl/UserController,impl/UserServiceImpl}.java và config/security/SecurityConfig.java.
 
@@ -50,5 +56,5 @@ user.setPassword(encoder.encode(request.password()));
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Kiểm gửi roles trái phép, trùng khác hoa thường, tài khoản bị khóa, chặn tạo password tùy ý ở API cũ, hai admin đồng thời hạ quyền không thể làm số admin về 0.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Kiểm gửi roles trái phép, trùng khác hoa thường, tài khoản bị khóa, chặn tạo password tùy ý ở API cũ, hai admin đồng thời hạ quyền không thể làm số admin về 0.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

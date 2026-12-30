@@ -7,10 +7,13 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
 import vn.foffice.backend.abstraction.BaseResponse;
+import vn.foffice.backend.access.Errors;
 import vn.foffice.backend.auth.IAuthContract;
 import vn.foffice.backend.auth.IAuthService;
+import vn.foffice.backend.auth.LoginOutcome;
 import vn.foffice.backend.auth.SessionTokens;
 import vn.foffice.backend.auth.dto.LogInReqDto;
 import vn.foffice.backend.auth.dto.LogInResDto;
@@ -27,8 +30,14 @@ public class AuthController implements IAuthContract {
     Clock clock;
 
     @Override
-    public ResponseEntity<BaseResponse<LogInResDto>> login(LogInReqDto loginReq) {
-        return response(authService.login(loginReq));
+    public ResponseEntity<?> login(LogInReqDto loginReq) {
+        return switch (authService.login(loginReq)) {
+            case SessionTokens session -> response(session);
+            case LoginOutcome.Required required ->
+                    ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                        .header(HttpHeaders.SET_COOKIE, cookie("",Duration.ZERO))
+                        .body(BaseResponse.buildSuccess(required.data()));
+        };
     }
 
     @Override
@@ -50,7 +59,13 @@ public class AuthController implements IAuthContract {
                 .body(BaseResponse.buildSuccess(session.login()));
     }
 
-    private String cookie(String value, Duration maxAge) {
+    @ExceptionHandler(AuthServiceImpl.PasswordRequired.class)
+    ResponseEntity<?> blocked() {
+        return ResponseEntity.status(403).header(HttpHeaders.SET_COOKIE,cookie("",Duration.ZERO))
+                .body(Errors.error(403,"PASSWORD_CHANGE_REQUIRED").getBody());
+    }
+
+    static String cookie(String value, Duration maxAge) {
         return ResponseCookie.from("refresh_token", value)
                 .path("/api/auth").secure(true).httpOnly(true).sameSite("Strict")
                 .maxAge(Math.max(0, maxAge.plusNanos(999_999_999).toSeconds())).build().toString();

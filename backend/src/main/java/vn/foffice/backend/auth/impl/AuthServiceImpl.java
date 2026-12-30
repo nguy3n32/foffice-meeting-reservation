@@ -1,6 +1,10 @@
 package vn.foffice.backend.auth.impl;
 
-import com.nimbusds.jose.*;
+import com.nimbusds.jose.JOSEException;
+import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.JWSHeader;
+import com.nimbusds.jose.JWSObject;
+import com.nimbusds.jose.Payload;
 import com.nimbusds.jose.crypto.MACSigner;
 import com.nimbusds.jwt.JWTClaimsSet;
 import lombok.AccessLevel;
@@ -13,6 +17,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.foffice.backend.auth.IAuthService;
+import vn.foffice.backend.auth.ICredentialService;
+import vn.foffice.backend.auth.LoginOutcome;
 import vn.foffice.backend.auth.RefreshTokenRepository;
 import vn.foffice.backend.auth.SessionTokens;
 import vn.foffice.backend.auth.dto.LogInReqDto;
@@ -48,6 +54,7 @@ import static vn.foffice.backend.config.exception.BusinessException.badRequest;
 @RequiredArgsConstructor
 public class AuthServiceImpl implements IAuthService {
 
+    ICredentialService credentials;
     PasswordEncoder passwordEncoder;
     AppUserRepository userRepository;
     PermissionRepository pmRepository;
@@ -67,17 +74,18 @@ public class AuthServiceImpl implements IAuthService {
     Clock clock;
 
     @Override
-    public SessionTokens login(LogInReqDto loginReq) {
-        var user = userRepository.findByUsernameIgnoreCase(loginReq.username())
+    public LoginOutcome login(LogInReqDto loginReq) {
+        var user = userRepository.idByName(loginReq.username()).flatMap(userRepository::findLockedById)
                 .orElseThrow(() -> badRequest(LOGIN_FAIL_MSG));
-        if (user.getDeletedAt() != null || !passwordEncoder.matches(loginReq.password(), user.getPassword())) {
+        if (!user.isActive() || user.getDeletedAt() != null || !passwordEncoder.matches(loginReq.password(), user.getPassword())) {
             throw badRequest(LOGIN_FAIL_MSG);
         }
-        tokens.lockUser(user.getId());
+        if (user.isChangePassword()) return new LoginOutcome.Required(credentials.challenge(user));
         return issue(user);
     }
 
     @Override
+    @Transactional(noRollbackFor = PasswordRequired.class)
     public Optional<SessionTokens> refresh(String raw) {
         return tokens.lockToken(raw).flatMap(token -> {
             if (token.disabled()) {
@@ -89,10 +97,17 @@ public class AuthServiceImpl implements IAuthService {
                 return Optional.empty();
             }
             if (!clock.instant().isBefore(token.expiresAt())) return Optional.empty();
+            var current = userRepository.findById(token.userId()).orElseThrow();
+            if (!current.isActive() || current.getDeletedAt()!=null) {
+                tokens.disable(token,"LOCKED");
+                return Optional.empty();
+            }
+            if (current.isChangePassword()) {
+                tokens.disable(token,"PASSWORD");
+                throw new PasswordRequired();
+            }
             tokens.disable(token, "ROTATED");
-            return userRepository.findById(token.userId())
-                    .filter(user -> user.getDeletedAt() == null)
-                    .map(this::issue);
+            return Optional.of(issue(current));
         });
     }
 
@@ -101,6 +116,8 @@ public class AuthServiceImpl implements IAuthService {
         tokens.lockToken(raw).filter(token -> !token.disabled() && clock.instant().isBefore(token.expiresAt()))
                 .ifPresent(token -> tokens.disable(token, "LOGOUT"));
     }
+
+    static class PasswordRequired extends RuntimeException {}
 
     private SessionTokens issue(AppUser user) {
         var login = LogInResDto.builder()
@@ -122,6 +139,8 @@ public class AuthServiceImpl implements IAuthService {
                 .issueTime(Date.from(now))
                 .expirationTime(Date.from(now.plusSeconds(validDuration)))
                 .jwtID(UUID.randomUUID().toString())
+                .claim("uid", user.getId().toString())
+                .claim("cv", user.getCredentialVersion())
                 .claim("roles", buildRoles(user.getRole()))
                 .claim("scope", buildScope(user))
                 .build();

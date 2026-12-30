@@ -3,6 +3,8 @@ package vn.foffice.backend.users;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,5 +17,5 @@ public interface UserContract {
 
     @PostMapping("")
     @PreAuthorize("hasAuthority('create:APP_USER')")
-    ResponseEntity<BaseResponse<UserResDto>> addUser(@RequestBody @Valid UserReqDto reqDto);
+    ResponseEntity<BaseResponse<UserResDto>> addUser(@AuthenticationPrincipal Jwt jwt, @RequestBody @Valid UserReqDto reqDto);
 }

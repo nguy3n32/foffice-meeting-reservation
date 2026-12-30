@@ -16,5 +16,9 @@ public interface UserMapper {
     @IgnoreAuditFields
     @Mapping(target = "changePassword", ignore = true)
     @Mapping(target = "role", ignore = true)
+    @Mapping(target = "password", ignore = true)
+    @Mapping(target = "active", ignore = true)
+    @Mapping(target = "version", ignore = true)
+    @Mapping(target = "credentialVersion", ignore = true)
     AppUser toEntity(UserReqDto reqDto);
 }

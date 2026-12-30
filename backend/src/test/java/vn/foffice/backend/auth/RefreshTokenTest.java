@@ -18,14 +18,20 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.Callable;
 import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.Executors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {"auth.allowed-origins=https://app.test", "auth.cleanup-cron=-", "jwt.refreshable-duration=3600"})
 @AutoConfigureMockMvc
@@ -135,13 +141,13 @@ class RefreshTokenTest {
         Cookie first = login(alice);
         var barrier = new CyclicBarrier(2);
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            java.util.concurrent.Callable<Integer> attempt = () -> {
+            Callable<Integer> attempt = () -> {
                 barrier.await();
                 return refresh(first).andReturn().getResponse().getStatus();
             };
             var one = executor.submit(attempt);
             var two = executor.submit(attempt);
-            assertThat(java.util.List.of(one.get(), two.get())).containsExactlyInAnyOrder(200, 401);
+            assertThat(List.of(one.get(), two.get())).containsExactlyInAnyOrder(200, 401);
         }
     }
 

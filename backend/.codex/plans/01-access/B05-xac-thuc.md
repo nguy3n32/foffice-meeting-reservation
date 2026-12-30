@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B04](B04-mat-khau-email.md)
 - **Phạm vi** ACCT-02 · POST /api/auth/login, /refresh-token, /logout
 
@@ -15,7 +15,13 @@ B05 --> B06
 B05 --> B08
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+auth/IAuthContract.java, auth/IAuthService.java, auth/LoginOutcome.java, auth/SessionTokens.java, auth/impl/AuthServiceImpl.java, auth/impl/AuthController.java, auth/dto/LogInReqDto.java, auth/dto/LogInResDto.java, auth/dto/ChangeRequiredDto.java, config/security/SecurityConfig.java, config/security/AccountStateFilter.java, config/jwt/JwtCustomDecoder.java.
+
+Kiểm tra bằng RefreshTokenTest, LoginGate qua AccessJourneyTest. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Sửa auth/{IAuthContract,IAuthService,SessionTokens}.java, auth/impl/{AuthController,AuthServiceImpl}.java, auth/dto/LogInResDto.java, config/security/SecurityConfig.java, config/jwt/JwtCustomDecoder.java. Tạo auth/LoginOutcome.java, auth/dto/ChangeRequiredDto.java, config/security/AccountStateFilter.java, T/auth/LoginGateTest.java.
 
@@ -56,5 +62,5 @@ public record ChangeRequiredDto(boolean changePassword,
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Giữ toàn bộ RefreshTokenTest và AuditorAwareImplTest. Test cả hai nhánh cookie, JWT cũ, user khóa, refresh khi cờ bật, đổi mật khẩu song song login. Kiểm không tạo refresh_tokens khi buộc đổi.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Giữ toàn bộ RefreshTokenTest và AuditorAwareImplTest. Test cả hai nhánh cookie, JWT cũ, user khóa, refresh khi cờ bật, đổi mật khẩu song song login. Kiểm không tạo refresh_tokens khi buộc đổi.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

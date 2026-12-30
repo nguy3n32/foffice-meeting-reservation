@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B03](B03-lenh-va-audit.md)
 - **Phạm vi** ACCT-01/02/04 · dịch vụ nội bộ
 
@@ -14,7 +14,13 @@ B03 --> B04
 B04 --> B05
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+auth/ICredentialService.java, auth/ICredentialSender.java, auth/impl/CredentialServiceImpl.java, auth/impl/CredentialMailWorker.java, auth/impl/SmtpCredentialSender.java, auth/RefreshTokenRepository.java, build.gradle, R/application.properties.
+
+Kiểm tra bằng SMTP loopback và failedDeliveryCanOnlyBeReissuedOnce. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Tạo auth/{ICredentialService,ChallengeRepository,CredentialMailRepository,ICredentialSender}.java, auth/impl/{CredentialServiceImpl,CredentialMailWorker,SmtpCredentialSender}.java, T/auth/CredentialServiceTest.java, T/auth/CredentialMailWorkerTest.java. Sửa auth/RefreshTokenRepository.java, build.gradle và R/application.properties.
 
@@ -49,5 +55,5 @@ challenges.invalidateAll(user.getId());
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Dùng fake sender, rollback không gửi, hai worker không nhận cùng lease, retry không sinh mật khẩu mới, thư sai phiên bản bị hủy, DB không còn bí mật sau gửi.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Dùng fake sender, rollback không gửi, hai worker không nhận cùng lease, retry không sinh mật khẩu mới, thư sai phiên bản bị hủy, DB không còn bí mật sau gửi.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

@@ -8,4 +8,5 @@ public record LogInReqDto(
         @NotNull(message = "password không được để trống")
         String password
 ) {
+    public String toString() { return "LogInReqDto[redacted]"; }
 }

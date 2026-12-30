@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** Không
 - **Phạm vi** 00, 01 · mọi endpoint
 
@@ -13,7 +13,13 @@ flowchart LR
 B01 --> B02
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+access/Errors.java, access/AccessProperties.java, access/dto/PageResDto.java, config/exception/GlobalExceptionHandler.java, config/jwt/JwtAuthenticationEntryPoint.java, common/enums/ErrorStatus.java, BackedApplication.java.
+
+Kiểm tra bằng AccessErrorTest, AccessJourneyTest. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Sửa common/enums/ErrorStatus.java, config/exception/{BusinessException,GlobalExceptionHandler}.java, config/jwt/JwtAuthenticationEntryPoint.java, abstraction/BaseResponse.java. Tạo access/dto/PageResDto.java, config/security/ProblemWriter.java, access/AccessProperties.java, T/config/AccessErrorTest.java.
 
@@ -46,5 +52,5 @@ var fields = ex.getBindingResult().getFieldErrors().stream()
 
 ## Kiểm tra và hoàn tất
 
-- [ ] MockMvc kiểm 400, 401, 403, 422, 429, 202 và 204. Dùng chuỗi đánh dấu làm mật khẩu sai và kiểm cả log lẫn body không chứa giá trị đó.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] MockMvc kiểm 400, 401, 403, 422, 429, 202 và 204. Dùng chuỗi đánh dấu làm mật khẩu sai và kiểm cả log lẫn body không chứa giá trị đó.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

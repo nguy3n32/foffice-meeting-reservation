@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B01](B01-nen-tang.md)
 - **Phạm vi** 01, 05 · user, scope, membership, credential
 
@@ -14,7 +14,13 @@ B01 --> B02
 B02 --> B03
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+M/V3__access_accounts.sql, M/V4__access_contracts.sql, M/V5__access_credentials.sql, M/V6__access_operations.sql, users/entity/AppUser.java, users/AppUserRepository.java, users/dto/UserMapper.java.
+
+Kiểm tra bằng Flyway V2 → V6 và DB trống. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Tạo M/V3__access_accounts.sql, M/V4__access_contracts.sql, M/V5__access_credentials.sql, M/V6__access_operations.sql. Sửa users/entity/AppUser.java, users/dto/UserMapper.java, users/AppUserRepository.java, config/ApplicationInitConfig.java. Tạo T/access/AccessMigrationTest.java.
 
@@ -49,5 +55,5 @@ CREATE UNIQUE INDEX ux_users_email_ci ON app_users(lower(trim(email)))
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Xác nhận migration bảo toàn hash, cờ, role và token cũ. DB chặn trùng khác hoa thường, membership trùng và hợp đồng sai tòa.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Xác nhận migration bảo toàn hash, cờ, role và token cũ. DB chặn trùng khác hoa thường, membership trùng và hợp đồng sai tòa.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

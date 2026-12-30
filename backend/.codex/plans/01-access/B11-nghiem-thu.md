@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B07](B07-quen-mat-khau.md), [B10](B10-tai-khoan-hop-dong.md)
 - **Phạm vi** Toàn bộ 01 và 00
 
@@ -14,7 +14,13 @@ B07 --> B11
 B10 --> B11
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+T/access/AccessJourneyTest.java, T/access/AccessConcurrencyTest.java, T/config/AccessErrorTest.java, config/OpenApiConfiguration.java, ../refresh-token/fe-integration.md.
+
+Kiểm tra bằng 30 test và smoke test nội bộ. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Tạo T/access/{AccessJourneyTest,AccessConcurrencyTest,AccessOpenApiTest}.java. Rà config/OpenApiConfiguration.java, auth/IAuthContract.java và các interface HTTP mới. Cập nhật ../refresh-token/fe-integration.md tương đối thư mục kế hoạch khi đổi contract. Ghi bằng chứng vào index.md.
 
@@ -48,5 +54,5 @@ mvc.perform(get("/api/meeting/v1/me")
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Đính kèm kết quả build, danh sách endpoint, ca âm và đồng thời, log đã che bí mật. Không chuyển DONE nếu mới kiểm happy path hoặc mới chạy unit test.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Đính kèm kết quả build, danh sách endpoint, ca âm và đồng thời, log đã che bí mật. Không chuyển DONE nếu mới kiểm happy path hoặc mới chạy unit test.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.

@@ -2,7 +2,7 @@
 
 Đọc [convention.md](convention.md) trước khi làm. [Bảng tiến độ](index.md).
 
-- **Trạng thái** TODO
+- **Trạng thái** DONE · kiểm tra cục bộ 28/12/2026
 - **Phụ thuộc** [B02](B02-du-lieu.md)
 - **Phạm vi** 00 · mọi lệnh ghi mới
 
@@ -14,7 +14,13 @@ B02 --> B03
 B03 --> B04
 ```
 
-## Tệp triển khai
+## Tệp thực tế
+
+access/CommandRepository.java, access/SecretService.java.
+
+Kiểm tra bằng AccessConcurrencyTest, KEY_REUSED và rollback JAR. Xem lệnh và phạm vi kiểm chứng tại [bảng bàn giao](index.md#kết-quả-kiểm-tra).
+
+## Tệp dự kiến ban đầu
 
 Tạo access/{CommandRepository,AuditRepository,ICommandService}.java, access/impl/CommandServiceImpl.java, access/dto/CommandContext.java, T/access/CommandServiceTest.java.
 
@@ -48,5 +54,5 @@ if (inserted == 0) return replay(scope, key, fingerprint);
 
 ## Kiểm tra và hoàn tất
 
-- [ ] Hai thread cùng key chỉ tạo một audit và một thay đổi. Lỗi giữa transaction cho phép retry. Đổi payload, version cũ, actor khác và rollback đều có test.
-- [ ] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
+- [x] Hai thread cùng key chỉ tạo một audit và một thay đổi. Lỗi giữa transaction cho phép retry. Đổi payload, version cũ, actor khác và rollback đều có test.
+- [x] Ghi lệnh test, kết quả và tệp thay đổi vào bảng tiến độ. Đối chiếu tiêu chí chung trong convention.md.
